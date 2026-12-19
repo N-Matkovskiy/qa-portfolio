@@ -7,6 +7,7 @@ Manual testing practice by Nikita Matkovskiy. I am a beginner QA engineer learni
 - [Test cases](test-cases.md): 12 test cases for a registration form, made with equivalence classes and boundary values
 - [Login checklist](checklist-login.md): 15-item checklist for a login page
 - [Bug reports](bug-reports.md): 3 bug reports with screenshots
+- [HTTP notes](http-notes.md): requests inspected with Chrome DevTools (methods, status codes, JSON)
 
 ## Tested application
 
