@@ -1,0 +1,339 @@
+{
+  "info": {
+    "_postman_id": "4005fdee-b995-4792-a565-de9116995776",
+    "name": "JSONPlaceholder API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "60992957",
+    "_collection_link": "https://go.postman.co/collection/60992957-4005fdee-b995-4792-a565-de9116995776?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "GET user 1",
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "exec": [
+              ""
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Status code is 200\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "",
+              "pm.test(\"Name is Leanne Graham\", function () {",
+              "    const body = pm.response.json();",
+              "    pm.expect(body.name).to.eql(\"Leanne Graham\");",
+              "});",
+              "",
+              "pm.test(\"Response has id as a number\", function () {",
+              "    const body = pm.response.json();",
+              "    pm.expect(body.id).to.be.a(\"number\");",
+              "});"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://jsonplaceholder.typicode.com/users/1",
+          "protocol": "https",
+          "host": [
+            "jsonplaceholder",
+            "typicode",
+            "com"
+          ],
+          "path": [
+            "users",
+            "1"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "POST create post",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "// Перевіряємо статус відповіді",
+              "pm.test(\"Status code is 201\", function () {",
+              "    pm.response.to.have.status(201);",
+              "});",
+              "",
+              "// Перевіряємо назву створеного запису",
+              "pm.test(\"Response contains the sent title\", function () {",
+              "    const body = pm.response.json();",
+              "    pm.expect(body.title).to.eql(\"qa test\");",
+              "});",
+              "",
+              "// Перевіряємо, що ID є числом",
+              "pm.test(\"New post has a numeric id\", function () {",
+              "    const body = pm.response.json();",
+              "    pm.expect(body.id).to.be.a(\"number\");",
+              "});"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"title\": \"qa test\",\r\n  \"body\": \"my first post\",\r\n  \"userId\": 1\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://jsonplaceholder.typicode.com/posts",
+          "protocol": "https",
+          "host": [
+            "jsonplaceholder",
+            "typicode",
+            "com"
+          ],
+          "path": [
+            "posts"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "GET post 101",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Status code is 404\", function(){",
+              "pm.response.to.have.status(404);",
+              "});",
+              "pm.test(\"Body is empty object\", function(){",
+              "const body = pm.response.json();",
+              "pm.expect(body).to.eql({});",
+              "});"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://jsonplaceholder.typicode.com/posts/101",
+          "protocol": "https",
+          "host": [
+            "jsonplaceholder",
+            "typicode",
+            "com"
+          ],
+          "path": [
+            "posts",
+            "101"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "PUT update post 1",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "// Перевіряємо статус",
+              "pm.test(\"Status code is 200\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "",
+              "// Перевіряємо оновлену назву",
+              "pm.test(\"Title is updated\", function () {",
+              "    const body = pm.response.json();",
+              "    pm.expect(body.title).to.eql(\"updated title\");",
+              "});",
+              "",
+              "// Перевіряємо оновлений текст",
+              "pm.test(\"Body is updated\", function () {",
+              "    const body = pm.response.json();",
+              "    pm.expect(body.body).to.eql(\"updated text\");",
+              "});",
+              "",
+              "// Перевіряємо ID запису",
+              "pm.test(\"Post ID is 1\", function () {",
+              "    const body = pm.response.json();",
+              "    pm.expect(body.id).to.eql(1);",
+              "});",
+              "",
+              "pm.test(\"UserID is 1\", function () {",
+              "    const body = pm.response.json();",
+              "    pm.expect(body.userId).to.eql(1);",
+              "});"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "method": "PUT",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"id\": 1,\r\n  \"title\": \"updated title\",\r\n  \"body\": \"updated text\",\r\n  \"userId\": 1\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://jsonplaceholder.typicode.com/posts/1",
+          "protocol": "https",
+          "host": [
+            "jsonplaceholder",
+            "typicode",
+            "com"
+          ],
+          "path": [
+            "posts",
+            "1"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "PATCH update title",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Status code is 200\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "pm.test(\"Title is updated\", function () {",
+              "    const body = pm.response.json();",
+              "    pm.expect(body.title).to.eql(\"only title changed\");",
+              "});",
+              "pm.test(\"Post ID is 1\", function () {",
+              "    const body = pm.response.json();",
+              "    pm.expect(body.id).to.eql(1);",
+              "});",
+              "pm.test(\"UserID is 1\", function () {",
+              "    const body = pm.response.json();",
+              "    pm.expect(body.userId).to.eql(1);",
+              "});",
+              "pm.test(\"Body is string\", function () {",
+              "    const body = pm.response.json();",
+              "    pm.expect(body.body).to.be.a(\"string\");",
+              "});"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "method": "PATCH",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"title\": \"only title changed\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://jsonplaceholder.typicode.com/posts/1",
+          "protocol": "https",
+          "host": [
+            "jsonplaceholder",
+            "typicode",
+            "com"
+          ],
+          "path": [
+            "posts",
+            "1"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "DELETE post 1",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Status code is 200\", function(){",
+              "pm.response.to.have.status(200);",
+              "});",
+              "pm.test(\"Response is an empty object\", function () {",
+              "    const body = pm.response.json();",
+              "    pm.expect(body).to.eql({});",
+              "});",
+              "pm.test(\"Body is object\", function () {",
+              "    const body = pm.response.json();",
+              "    pm.expect(body).to.be.a(\"object\");",
+              "});"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "https://jsonplaceholder.typicode.com/posts/1",
+          "protocol": "https",
+          "host": [
+            "jsonplaceholder",
+            "typicode",
+            "com"
+          ],
+          "path": [
+            "posts",
+            "1"
+          ]
+        }
+      },
+      "response": []
+    }
+  ]
+}

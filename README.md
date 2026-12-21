@@ -8,6 +8,9 @@ Manual testing practice by Nikita Matkovskiy. I am a beginner QA engineer learni
 - [Login checklist](checklist-login.md): 15-item checklist for a login page
 - [Bug reports](bug-reports.md): 3 bug reports with screenshots
 - [HTTP notes](http-notes.md): requests inspected with Chrome DevTools (methods, status codes, JSON)
+- [API Testing with Postman](postman/README.md) — 
+  6 API requests and 21 automated tests, including 
+  positive and negative testing.
 
 ## Tested application
 
@@ -15,8 +18,31 @@ Manual testing practice by Nikita Matkovskiy. I am a beginner QA engineer learni
 
 ## Skills practiced
 
-Test design techniques, writing test cases and checklists, bug reporting, Chrome DevTools, Markdown, Git and GitHub.
+## Skills practiced
+
+- Manual testing
+- Test design techniques
+- Equivalence partitioning
+- Boundary value analysis
+- Test case creation
+- Checklist creation
+- Bug reporting
+- Chrome DevTools
+- REST API testing
+- Postman
+- JavaScript assertions
+- JSON validation
+- Collection Runner
+- Git and GitHub
+- Markdown
+## Next steps
 
 ## Next steps
 
-Python and pytest, UI automation with Playwright, API testing.
+- Python for QA Automation
+- Object-Oriented Programming (OOP)
+- Automated testing with pytest
+- UI automation with Playwright
+- API automation with Python Requests
+- SQL and database testing
+- CI/CD with GitHub Actions
