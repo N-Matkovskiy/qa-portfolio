@@ -11,12 +11,13 @@ Manual testing practice by Nikita Matkovskiy. I am a beginner QA engineer learni
 - [API Testing with Postman](postman/README.md) — 
   6 API requests and 21 automated tests, including 
   positive and negative testing.
+  - [Python QA Automation](python-practice/README.md) —
+  6 automated API test scenarios and 3 Python scripts
+  for business logic testing.
 
 ## Tested application
 
 [automationexercise.com](https://automationexercise.com), a public website for test practice.
-
-## Skills practiced
 
 ## Skills practiced
 
@@ -35,14 +36,17 @@ Manual testing practice by Nikita Matkovskiy. I am a beginner QA engineer learni
 - Collection Runner
 - Git and GitHub
 - Markdown
-## Next steps
+- Python test automation
+- Requests library
+- API automation
+- Python assertions
+- JSON response validation
+- Data-driven testing
+- Positive and negative API testing
 
 ## Next steps
 
-- Python for QA Automation
-- Object-Oriented Programming (OOP)
-- Automated testing with pytest
-- UI automation with Playwright
-- API automation with Python Requests
+- Pytest
 - SQL and database testing
+- UI automation with Playwright
 - CI/CD with GitHub Actions
